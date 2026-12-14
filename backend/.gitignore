@@ -1,0 +1,11 @@
+# Not commitable files
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.csv
+data/evaluation_workflow_files/
+*/data_exploration/*
+
+# misc
+*.DS_Store

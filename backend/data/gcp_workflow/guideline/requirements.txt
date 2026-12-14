@@ -1,0 +1,5 @@
+google-cloud-storage>=3.13.1
+# Pinned: main.py uses the private google.genai._transformers.t_schema.
+google-genai==2.23.0
+pydantic>=2.0.0
+python-dotenv>=1.2.3

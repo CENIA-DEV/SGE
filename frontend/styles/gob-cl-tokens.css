@@ -1,0 +1,161 @@
+/**
+ * CSS variables — UI Kit Gobierno de Chile v3.0.1
+ * Usage: import in globals.css; consume as var(--gob-primario-base)
+ */
+
+:root {
+  /* Primary */
+  --gob-primario-lighten-5: #bfeeff;
+  --gob-primario-lighten-4: #a1d2ff;
+  --gob-primario-lighten-3: #83b6ff;
+  --gob-primario-lighten-2: #649cfd;
+  --gob-primario-lighten-1: #4282e0;
+  --gob-primario-base: #0f69c4;
+  --gob-primario-darken-1: #0051a8;
+  --gob-primario-darken-2: #003b8d;
+  --gob-primario-darken-3: #002673;
+  --gob-primario-darken-4: #00135a;
+
+  /* Accent */
+  --gob-accent-lighten-5: #ffecef;
+  --gob-accent-lighten-4: #ffcfd3;
+  --gob-accent-lighten-3: #fa9e9b;
+  --gob-accent-lighten-2: #f37874;
+  --gob-accent-lighten-1: #ff584f;
+  --gob-accent-base: #ff4731;
+  --gob-accent-darken-1: #f63e32;
+  --gob-accent-darken-2: #e4332c;
+  --gob-accent-darken-3: #d72c25;
+  --gob-accent-darken-4: #c82018;
+
+  /* Grays */
+  --gob-gris-5: #f2f2f2;
+  --gob-gris-10: #e6e6e6;
+  --gob-gris-20: #cccccc;
+  --gob-gris-30: #b3b3b3;
+  --gob-gris-40: #999999;
+  --gob-gris-50: #808080;
+  --gob-gris-60: #666666;
+  --gob-gris-70: #4d4d4d;
+  --gob-gris-80: #333333;
+  --gob-gris-90: #1a1a1a;
+
+  /* White / Black */
+  --gob-blanco: #ffffff;
+  --gob-blanco-26: rgb(255 255 255 / 26%);
+  --gob-blanco-78: rgb(255 255 255 / 78%);
+  --gob-negro: #111111;
+  --gob-negro-texto: #373737;
+  --gob-negro-87: rgb(0 0 0 / 87%);
+  --gob-negro-54: rgb(0 0 0 / 54%);
+  --gob-negro-26: rgb(0 0 0 / 26%);
+  --gob-negro-12: rgb(0 0 0 / 12%);
+
+  /* States */
+  --gob-exito-base: #4caf50;
+  --gob-exito-darken-2: #388e3c;
+  --gob-exito-lighten-5: #e8f5e9;
+  --gob-info-base: #2196f3;
+  --gob-info-darken-2: #1976d2;
+  --gob-info-lighten-5: #e3f2fd;
+  --gob-advertencia-base: #ff5722;
+  --gob-advertencia-darken-2: #e64a19;
+  --gob-advertencia-lighten-5: #fbe9e7;
+  --gob-error-base: #fb3b3b;
+  --gob-error-darken-2: #d32f2f;
+  --gob-error-lighten-5: #ffebef;
+
+  --gob-focus: #ffbe5c;
+  --gob-link: #1d70b8;
+  --gob-link-hover: #003078;
+  --gob-link-visited: #4c2c92;
+
+  /* Light theme (brand) — product primary = darken-4 (footer) */
+  --gob-light-primario: #00135a;
+  --gob-light-primario-variante: #002673;
+  --gob-light-sobre-primario: #ffffff;
+  --gob-light-accent: #ff4731;
+  --gob-light-accent-variante: #f37874;
+  --gob-light-exito: #4caf50;
+  --gob-light-error: #fb3b3b;
+  --gob-light-focus: #ffbe5c;
+
+  /* Dark theme (brand) */
+  --gob-dark-surface: #373737;
+  --gob-dark-primario: #4282e0;
+  --gob-dark-sobre-primario: #ffffff;
+  --gob-dark-accent: #ff4731;
+  --gob-dark-accent-variante: #f37874;
+  --gob-dark-exito: #4caf50;
+  --gob-dark-error: #f37874;
+  --gob-dark-focus: #d8d7fa;
+
+  /* Effects — elevation */
+  --gob-elevation-1:
+    0 0.471px 1.414px 0.471px rgb(0 0 0 / 15%),
+    0 0.471px 0.943px 0 rgb(0 0 0 / 30%);
+  --gob-elevation-2:
+    0 0.943px 2.829px 0.943px rgb(0 0 0 / 15%),
+    0 0.471px 0.943px 0 rgb(0 0 0 / 30%);
+  --gob-elevation-4:
+    0 0.943px 1.414px 0 rgb(0 0 0 / 30%),
+    0 2.829px 4.715px 1.886px rgb(0 0 0 / 15%);
+
+  /* Effects — radius */
+  --gob-radius-none: 0;
+  --gob-radius-s: 4px;
+  --gob-radius-m: 8px;
+  --gob-radius-l: 16px;
+  --gob-radius-xl: 24px;
+
+  /* Typography — Roboto Sans (platform) */
+  --gob-font-ui: var(--font-sans), Roboto, system-ui, sans-serif;
+  --gob-font-display: var(--font-sans), Roboto, system-ui, sans-serif;
+  --gob-font-slab: var(--font-gob-roboto-slab, "Roboto Slab"), Georgia, serif;
+
+  /* Headings Desktop */
+  --gob-heading-xl: 3rem; /* 48px */
+  --gob-heading-l: 2.25rem; /* 36px */
+  --gob-heading-m: 1.9375rem; /* 31px */
+  --gob-heading-s: 1.1875rem; /* 19px */
+
+  /* Headings Mobile */
+  --gob-heading-xl-mobile: 2rem; /* 32px */
+  --gob-heading-l-mobile: 1.5rem; /* 24px */
+  --gob-heading-m-mobile: 1.125rem; /* 18px */
+  --gob-heading-s-mobile: 1rem; /* 16px */
+
+  /* Body Desktop */
+  --gob-body-l: 1.5rem; /* 24px */
+  --gob-body-m: 1.1875rem; /* 19px */
+  --gob-body-s: 1rem; /* 16px — default */
+  --gob-body-xs: 0.875rem; /* 14px */
+  --gob-button: 1.1875rem; /* 19px */
+  --gob-button-small: 1rem; /* 16px */
+  --gob-link: #1d70b8;
+
+  /* Body Mobile */
+  --gob-body-l-mobile: 1.125rem; /* 18px */
+  --gob-body-m-mobile: 1rem; /* 16px */
+  --gob-body-s-mobile: 0.875rem; /* 14px */
+  --gob-body-xs-mobile: 0.75rem; /* 12px */
+  --gob-button-mobile: 0.9375rem; /* 15px */
+
+  --gob-leading-body: 1.5;
+  --gob-text-xs: 0.75rem;
+  --gob-text-sm: 0.875rem;
+  --gob-text-md: 1rem;
+  --gob-text-lg: 1.1875rem;
+
+  /* Grid (Grilla frame) */
+  --gob-grid-cols-mobile: 4;
+  --gob-grid-cols-tablet: 8;
+  --gob-grid-cols-desktop: 12;
+  --gob-gutter-mobile: 0.5rem; /* 8px */
+  --gob-gutter-tablet: 1rem; /* 16px */
+  --gob-gutter-desktop: 1.5rem; /* 24px */
+  --gob-margin-mobile: 1rem; /* 16px */
+  --gob-margin-tablet: 2rem; /* 32px */
+  --gob-max-desktop: 80rem; /* 1280px */
+  --gob-max-4k: 90rem; /* 1440px */
+}

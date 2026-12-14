@@ -1,0 +1,11 @@
+# Local tooling
+.claude/
+
+# Local infrastructure notes
+db/
+
+# Deploy settings of the target environment
+deploy/config.env
+
+# misc
+.DS_Store

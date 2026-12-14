@@ -1,0 +1,11 @@
+# Build context for the gcp_workflow images is this folder. Keep the context
+# small and never ship data or secrets into the Docker daemon.
+ESCO/
+evaluation_workflow_files/
+data_exploration/
+*.ipynb
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.DS_Store

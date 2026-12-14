@@ -1,0 +1,437 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/gob-cl-tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Institutional design system
+ * Palette: primary blue, accent red, whites, soft grays.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-institutional-red: var(--institutional-red);
+  --color-institutional-red-foreground: var(--institutional-red-foreground);
+  --color-institutional-blue: var(--institutional-blue);
+  --color-surface: var(--surface);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-caution: var(--caution);
+  --color-caution-muted: var(--caution-muted);
+  --color-info: var(--info);
+  --color-info-muted: var(--info-muted);
+  --color-error-muted: var(--error-muted);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+}
+
+:root {
+  --radius: 0.5rem; /* 8px = border-radius-m from the kit */
+
+  /* —— shadcn semantics ← gob.cl tokens —— */
+  --background: var(--gob-blanco);
+  --foreground: var(--gob-negro-texto);
+  --surface: var(--gob-gris-5);
+
+  --card: var(--gob-blanco);
+  --card-foreground: var(--gob-negro-texto);
+  --popover: var(--gob-blanco);
+  --popover-foreground: var(--gob-negro-texto);
+
+  --institutional-blue: var(
+    --gob-primario-darken-4
+  ); /* #00135A — same blue as the footer */
+  --primary: var(--gob-primario-darken-4);
+  --primary-foreground: var(--gob-blanco);
+
+  --institutional-red: var(--gob-accent-base);
+  --institutional-red-foreground: var(--gob-blanco);
+
+  --secondary: var(--gob-gris-5);
+  --secondary-foreground: var(--gob-negro-texto);
+  --muted: var(--gob-gris-5);
+  --muted-foreground: var(--gob-gris-60);
+  --accent: var(--gob-primario-lighten-5);
+  --accent-foreground: var(--gob-primario-darken-4);
+
+  --destructive: var(--gob-error-base);
+
+  --border: var(--gob-gris-10);
+  --input: var(--gob-gris-10);
+  --ring: var(--gob-focus);
+
+  --sidebar: var(--gob-primario-darken-4);
+  --sidebar-foreground: var(--gob-blanco);
+  --sidebar-primary: var(--gob-blanco);
+  --sidebar-primary-foreground: var(--gob-primario-darken-4);
+  --sidebar-accent: var(--gob-primario-darken-3);
+  --sidebar-accent-foreground: var(--gob-blanco);
+  --sidebar-border: var(--gob-primario-darken-3);
+  --sidebar-ring: var(--gob-focus);
+
+  --success: var(--gob-exito-base);
+  --success-foreground: var(--gob-exito-darken-2);
+  --success-muted: var(--gob-exito-lighten-5);
+  --warning: var(--gob-advertencia-base);
+  --warning-muted: var(--gob-advertencia-lighten-5);
+  /* Yellow notice: the kit's «advertencia» is deep orange and reads as an
+     error next to one, so non-blocking notices use the focus yellow. */
+  --caution: #b26a00;
+  --caution-muted: #fff4dc;
+  --info: var(--gob-info-base);
+  --info-muted: var(--gob-info-lighten-5);
+  --error-muted: var(--gob-error-lighten-5);
+
+  /* Same height: footer and "Cerrar menú" block (top line aligned) */
+  --app-footer-height: 4.75rem;
+}
+
+.dark {
+  /* gob dark theme: surface #373737, focus #D8D7FA, error #F37874
+   * Primary/charts: lighten-1 (#4282E0) — one shade lighter than Base */
+  --background: var(--gob-dark-surface);
+  --foreground: var(--gob-blanco);
+  --surface: #2e2e2e;
+  --card: #404040;
+  --card-foreground: var(--gob-blanco);
+  --popover: #404040;
+  --popover-foreground: var(--gob-blanco);
+  --primary: var(--gob-primario-lighten-1);
+  --primary-foreground: var(--gob-blanco);
+  --institutional-blue: var(--gob-primario-lighten-1);
+  --institutional-red: var(--gob-dark-accent);
+  --institutional-red-foreground: var(--gob-blanco);
+  --secondary: #4d4d4d;
+  --secondary-foreground: var(--gob-blanco);
+  --muted: #4d4d4d;
+  --muted-foreground: var(--gob-gris-20);
+  --accent: #4a4a4a;
+  --accent-foreground: var(--gob-blanco);
+  --destructive: var(--gob-dark-error);
+  --border: rgb(255 255 255 / 14%);
+  --input: rgb(255 255 255 / 16%);
+  --ring: var(--gob-dark-focus);
+  --sidebar: var(--gob-primario-darken-4);
+  --sidebar-foreground: var(--gob-blanco);
+  --sidebar-primary: var(--gob-blanco);
+  --sidebar-primary-foreground: var(--gob-primario-darken-4);
+  --sidebar-accent: var(--gob-primario-darken-3);
+  --sidebar-accent-foreground: var(--gob-blanco);
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: var(--gob-dark-focus);
+  --success: var(--gob-dark-exito);
+  --success-foreground: var(--gob-exito-lighten-5);
+  --success-muted: rgb(76 175 80 / 18%);
+  --warning: var(--gob-advertencia-base);
+  --warning-muted: rgb(255 87 34 / 18%);
+  --caution: var(--gob-focus);
+  --caution-muted: rgb(255 190 92 / 16%);
+  --info: var(--gob-info-base);
+  --info-muted: rgb(33 150 243 / 18%);
+  --error-muted: rgb(243 120 116 / 18%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  body {
+    @apply bg-background text-foreground;
+    line-height: var(--gob-leading-body);
+    font-size: var(--gob-body-s);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans), Roboto, system-ui, sans-serif;
+    line-height: 1.5;
+  }
+}
+
+@utility gov-stripe {
+  background: linear-gradient(
+    to right,
+    var(--color-primary) 0%,
+    var(--color-primary) 50%,
+    var(--color-institutional-red) 50%,
+    var(--color-institutional-red) 100%
+  );
+}
+
+@utility gob-link {
+  color: var(--muted-foreground);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+
+  &:hover {
+    color: var(--primary);
+    text-decoration-color: var(--primary);
+  }
+}
+
+@utility gob-link-back {
+  color: var(--muted-foreground);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+
+  &:hover {
+    color: var(--primary);
+    text-decoration-color: var(--primary);
+  }
+
+  & > svg {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover > svg {
+    transform: translateX(-2px);
+  }
+}
+
+@utility gob-link-primary {
+  color: var(--primary);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary) 35%, transparent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+
+  &:hover {
+    color: color-mix(in oklab, var(--primary) 80%, black);
+    text-decoration-color: var(--primary);
+  }
+}
+
+@utility gob-elevation-2 {
+  box-shadow: var(--gob-elevation-2);
+}
+
+@utility gob-elevation-4 {
+  box-shadow: var(--gob-elevation-4);
+}
+
+@utility gob-btn-lift {
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--gob-elevation-4);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--gob-elevation-1);
+  }
+}
+
+@utility gob-card-lift {
+  box-shadow: var(--gob-elevation-1);
+  transition:
+    box-shadow 0.2s ease-out,
+    transform 0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+
+@utility gob-card-lift-hover {
+  &:hover {
+    box-shadow: var(--gob-elevation-4);
+    transform: translateY(-3px);
+  }
+}
+
+@utility login-arrow-nudge {
+  transition: transform 0.25s ease-out;
+}
+
+.group:hover .login-arrow-nudge {
+  transform: translateX(5px);
+}
+
+@utility page-enter {
+  animation: page-enter 0.35s ease-out both;
+}
+
+@utility gob-halo {
+  animation: gob-halo 2s ease-in-out infinite;
+}
+
+@keyframes gob-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 0%, transparent);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes login-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes login-form-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility login-panel-enter {
+  animation: login-panel-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@utility login-form-enter {
+  animation: login-form-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+/* Landing scroll reveals */
+@utility reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+@utility reveal-on-scroll-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/*
+ * gob.cl grid — "Grilla" frame
+ * Mobile 4col / Tablet 8col / ≥LG Tablet 12col
+ */
+@utility gob-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gob-margin-mobile);
+  max-width: none;
+
+  @media (min-width: 768px) {
+    padding-inline: var(--gob-margin-tablet);
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: var(--gob-gutter-desktop);
+    max-width: var(--gob-max-desktop);
+  }
+
+  @media (min-width: 2560px) {
+    max-width: var(--gob-max-4k);
+  }
+}
+
+@utility gob-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gob-grid-cols-mobile), minmax(0, 1fr));
+  gap: var(--gob-gutter-mobile);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(var(--gob-grid-cols-tablet), minmax(0, 1fr));
+    gap: var(--gob-gutter-tablet);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(var(--gob-grid-cols-desktop), minmax(0, 1fr));
+    gap: var(--gob-gutter-desktop);
+  }
+}

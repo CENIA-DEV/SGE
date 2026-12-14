@@ -1,0 +1,20 @@
+# Normalize all text files to LF in the repository, regardless of the
+# contributor's platform. Without this, files authored on Windows land as CRLF
+# and their diffs read as full rewrites (which is how backend/app/services/gcs.py
+# and backend/pyproject.toml lost their blame history).
+* text=auto eol=lf
+
+# Binary assets must never be touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.xlsx binary
+*.xls binary
